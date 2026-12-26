@@ -23,6 +23,33 @@ Instead of re-explaining a codebase or burning tokens re-investigating the same 
   - Prompts: `save_handoff`, `resume_handoff`
   - Resources: `handover://latest`, `handover://item/{slug}`
 
+## Installation
+
+**Requirements:** Python 3.11+ (or [`uv`](https://docs.astral.sh/uv/)).
+
+### Option A: Local clone + virtual environment (recommended for Windows / offline use)
+
+```bash
+git clone https://github.com/kevinknight09/HandOverMcp.git
+cd HandOverMcp
+python -m venv .venv
+```
+
+Install the package into `.venv`:
+
+- **Windows (PowerShell):**
+  ```powershell
+  .\.venv\Scripts\python.exe -m pip install -e .
+  ```
+- **macOS / Linux:**
+  ```bash
+  .venv/bin/python -m pip install -e .
+  ```
+
+### Option B: Run directly from GitHub with `uvx`
+
+If you use `uv`, you can configure harnesses to run `uvx` with `--from git+https://github.com/kevinknight09/HandOverMcp handover-mcp` without cloning the repository manually.
+
 ## Database Location
 
 By default, HandOverMcp stores data in:
@@ -31,13 +58,19 @@ By default, HandOverMcp stores data in:
 ~/.handover-mcp/handover.db
 ```
 
-You can override this in any harness using either:
-- Environment variable: `HANDOVER_DB_PATH=E:\Data\handover.db`
-- CLI flag: `--db E:\Data\handover.db`
+Because every harness shares this same default path, you do **not** need to set `HANDOVER_DB_PATH` unless you want a custom location. You can override it in any harness using either:
+- Environment variable: `HANDOVER_DB_PATH=/path/to/handover.db`
+- CLI flag: `--db /path/to/handover.db`
 
 Point every harness to the **same** database path to share context across all of them.
 
 ## Harness Configuration
+
+Replace `<path-to-HandOverMcp>` with the folder where you cloned this repository:
+- **Windows:** `<path-to-HandOverMcp>\\.venv\\Scripts\\python.exe`
+- **macOS / Linux:** `<path-to-HandOverMcp>/.venv/bin/python`
+
+*(Or use `"command": "uvx"` with `"args": ["--from", "git+https://github.com/kevinknight09/HandOverMcp", "handover-mcp"]`.)*
 
 > **Windows Note:** Launch via `python.exe -m handover_mcp.server` inside `.venv` rather than the generated `.exe` wrapper if your machine enforces Windows Application Control policies.
 
@@ -47,11 +80,8 @@ Point every harness to the **same** database path to share context across all of
 {
   "mcpServers": {
     "handover": {
-      "command": "E:\\Projects\\HandOverMcp\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "handover_mcp.server"],
-      "env": {
-        "HANDOVER_DB_PATH": "C:\\Users\\Admin\\.handover-mcp\\handover.db"
-      }
+      "command": "<path-to-HandOverMcp>/.venv/bin/python",
+      "args": ["-m", "handover_mcp.server"]
     }
   }
 }
@@ -63,11 +93,8 @@ Point every harness to the **same** database path to share context across all of
 {
   "mcpServers": {
     "handover": {
-      "command": "E:\\Projects\\HandOverMcp\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "handover_mcp.server"],
-      "env": {
-        "HANDOVER_DB_PATH": "C:\\Users\\Admin\\.handover-mcp\\handover.db"
-      }
+      "command": "<path-to-HandOverMcp>/.venv/bin/python",
+      "args": ["-m", "handover_mcp.server"]
     }
   }
 }
@@ -77,12 +104,11 @@ Point every harness to the **same** database path to share context across all of
 
 ```toml
 [mcp_servers.handover]
-command = "E:\\Projects\\HandOverMcp\\.venv\\Scripts\\python.exe"
+command = "<path-to-HandOverMcp>/.venv/bin/python"
 args = ["-m", "handover_mcp.server"]
-
-[mcp_servers.handover.env]
-HANDOVER_DB_PATH = "C:\\Users\\Admin\\.handover-mcp\\handover.db"
 ```
+
+*(To use a non-default database file, add `"env": { "HANDOVER_DB_PATH": "/path/to/handover.db" }` in JSON or `[mcp_servers.handover.env]` in TOML.)*
 
 ## Example Workflow
 
@@ -95,6 +121,15 @@ HANDOVER_DB_PATH = "C:\\Users\\Admin\\.handover-mcp\\handover.db"
 
 ## Development & Testing
 
-```powershell
-E:\Projects\HandOverMcp\.venv\Scripts\python.exe -m pytest E:\Projects\HandOverMcp\tests -v
-```
+Install dev dependencies and run the test suite from the repository root:
+
+- **Windows (PowerShell):**
+  ```powershell
+  .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+  .\.venv\Scripts\python.exe -m pytest -v
+  ```
+- **macOS / Linux:**
+  ```bash
+  .venv/bin/python -m pip install -e ".[dev]"
+  .venv/bin/python -m pytest -v
+  ```
