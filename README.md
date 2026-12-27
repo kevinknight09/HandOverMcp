@@ -27,7 +27,18 @@ Instead of re-explaining a codebase or burning tokens re-investigating the same 
 
 **Requirements:** Python 3.11+ (or [`uv`](https://docs.astral.sh/uv/)).
 
-### Option A: Local clone + virtual environment (recommended for Windows / offline use)
+### Quickest Setup: Let Your AI Harness Do It (`AGENTS.md`)
+
+Clone the repo and give your coding agent (Antigravity, Claude Code, or Codex) the path to [AGENTS.md](AGENTS.md):
+
+```bash
+git clone https://github.com/kevinknight09/HandOverMcp.git
+```
+
+Then prompt your agent:
+> *"Read `<path-to-HandOverMcp>/AGENTS.md` and set up HandOverMcp for my harnesses."*
+
+### Option A: Manual local clone + virtual environment (recommended for Windows / offline use)
 
 ```bash
 git clone https://github.com/kevinknight09/HandOverMcp.git
